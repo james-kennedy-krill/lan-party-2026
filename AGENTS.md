@@ -12,9 +12,11 @@
 
 ## The Time Machine app
 
-- The Time Machine is a browser-based walkthrough of rooms themed by decade. The hallway shows doors for the 1980s, 1990s, and 2000s. Only the 1990s door opens. Its room currently shows a placeholder for a planned Blender-rendered scene.
-- `the-time-collision/src/App.tsx` defines the era list, hallway, room, and navigation. Room selection lives in React state. Native buttons support keyboard interaction. On entry, focus moves to the room heading. On return, focus moves back to the hallway entrance button. `src/App.test.tsx` covers this behavior.
-- `the-time-collision/src/main.tsx` mounts the app in React Strict Mode and imports global styles from `src/index.css`. The app uses React 19, TypeScript 7, Vite 8, and plain CSS. It has no router, no design system (Alto was removed on purpose), no backend integration, and no rendered scene assets yet.
+- The Time Machine is a browser-based walkthrough of rooms themed by decade. The hallway is a walkable three.js scene with doors for the 1980s, 1990s, and 2000s. Only the 1990s door opens. Its room is still a placeholder for a planned Blender-rendered scene.
+- `the-time-collision/src/lobby.ts` holds the three.js scene: it loads `public/decade-lobby.glb` (meshopt-compressed), adds lighting, bloom, fog, and walking boundaries, and handles WASD/arrow/drag/touch movement and door targeting. `mountLobby` returns `move`, `reset`, and `dispose`.
+- `the-time-collision/src/App.tsx` holds the UI around the canvas: the decade door menu, the targeted-door action, touch controls, the loading and fallback messages, and the room view. The door menu gives keyboard access without the 3D view. On entry, focus moves to the room heading. On return, focus goes back to whatever had it. `src/App.test.tsx` stubs `./lobby`, because jsdom has no WebGL, and covers this behavior.
+- The scene source is `decade-lobby.blend` in this repo's root; `decade-lobby.png` is a render of it. Regenerate the GLB from `the-time-collision/` with `blender --background ../decade-lobby.blend --python-exit-code 1 --python export_lobby.py -- public/decade-lobby.glb` (Blender 5.2).
+- `the-time-collision/src/main.tsx` mounts the app in React Strict Mode and imports global styles from `src/index.css`. The app uses React 19, TypeScript 7, Vite 8, three.js, and plain CSS. It has no router, no design system (Alto was removed on purpose), and no backend integration. three.js makes the bundle about 890 KB, so Vite warns about chunk size.
 - Run commands from `the-time-collision/` using Node 24+ and pnpm:
   - `pnpm install` installs dependencies.
   - `pnpm dev` starts Vite.
