@@ -1,43 +1,45 @@
 # The Time Machine
 *Creative Collisions hackathon plan*
 
-Build one 1990s room that changes when a visitor shares a memory. In a three-minute demo, the visitor recalls a Friday night renting movies and ordering pizza, sees a piece of historical context with a source, and gets a new artifact in their room. They can then choose to share the memory and discover how someone else experienced the same decade.
+Start with a memory. In the lobby, a visitor can write down any recollection, even if they have no idea when or where it happened. Research subagents look for clues about both time and place. The visitor can review what they find, then explore their memories in a decade room and turn on a layer of recollections shared by other people.
 
-**Planning assumption.** Two builders, one hackathon day, and a browser demo. The 1990s and Friday-night prompt give you one complete experience to finish.
+**Planning assumption.** Two builders, one hackathon day, and a three-minute browser demo. Build a lobby and one browsable decade room for the 1990s. The lobby can collect a memory from any era. Use forms, lists, and toggles for the prototype.
 
 ## What to build
 
 | Step | Visitor experience | Minimum implementation |
 |---|---|---|
-| Enter the decade | Open a door into a 1990s room and inspect a VHS case or another period object. | One entry screen, one room, and one interactive object. |
-| Share a memory | The decade guide asks, “What do you remember doing on Friday nights?” The visitor writes a short recollection. | One prompt and one text field. Save the original wording in the visitor’s session. |
-| Enrich it | The guide reflects a detail from the memory and offers related historical context. | One model call extracts themes and selects relevant entries from a small, pre-verified source collection. If there’s no match, the guide says so. |
-| Change the room | A rental case, pizza box, or other object appears. Opening it reveals the visitor’s original memory and any sourced context. | Map themes to a handful of prepared objects and use a generic keepsake for unmatched themes. |
-| Explore shared memories | The visitor chooses to share their recollection and sees a related story from a different perspective. | Use labeled fictional demo recollections for the initial collection. Add the visitor’s own text to the shared view only after explicit opt-in. |
+| Collect memories in the lobby | Write down whatever comes to mind. A prompt like “What do you remember doing on Friday nights?” can help someone get started. | A text field with optional time and place hints. Save the original words immediately to the visitor’s unsorted list. |
+| Research time and place | See a suggested date range and region as evidence becomes available. Review the sources and add or correct details. | Run two background research subagents against a small, curated source collection. One investigates the time period and the other investigates the region. Each can return a supported suggestion or leave its field unknown. |
+| Review unsorted and unconfirmed memories | Find memories that are still awaiting research, have suggestions to review, or have too little evidence to place. | Keep unsorted memories in the lobby. Mark research suggestions as unconfirmed until reviewed. Let the visitor accept or revise time and place independently. A memory can appear in a decade room with its location still unknown. |
+| Explore a decade room | See all of your memories placed in that decade, with their regions shown where known. Turn on the shared layer to compare experiences from the same decade and from different places. | Render a personal list and an optional shared list in the 1990s room. Label the region or show “Place unknown.” Seed the shared layer with clearly labeled fictional demo recollections. |
+| Remember in response to someone else | Open a shared recollection and answer “What do you remember about this?” | Create a new personal memory linked to the prompt that inspired it. Send it through the same research process. Give the visitor the option to share it and add another perspective to the shared collection. |
 
-The artifact view should make all three layers visible in a single interaction. **Your memory** preserves the visitor’s words, including uncertain dates. **From the archive** links to the source for a historical claim. **Shared memories** shows individual recollections, with fictional demo entries clearly labeled. If a source gives a different date, present it alongside the recollection and preserve the visitor’s account.
+Keep the visitor’s original words alongside the research evidence. A source can establish when something was available or where it was common. A visitor’s review records where they think their own experience belongs. When sources conflict or a date range spans multiple decades, show the uncertainty and let the visitor leave the memory unsorted.
+
+Use the same time and place fields in the personal and shared collections. A memory starts in the visitor’s own context. Explicit opt-in adds it to the shared context, even if its time or place is unconfirmed. Shared memories without a decade placement stay in the shared unsorted collection until they can be placed. Only memories with a decade placement appear in that decade’s shared layer.
 
 ## Divide the work
 
 | Owner | Responsibility |
 |---|---|
-| **You · Experience engineering** | Build the decade entrance, room, memory interaction, artifact reveal, and sharing control. Start with a sample response so the complete experience can run while Natalya builds the guide. |
-| **Natalya · Intelligence and data engineering** | Curate historical entries with source links, write fictional demo recollections, and build the 1990s guide. Validate its output against known source IDs and artifact types. |
-| **Together** | Agree on the data contract first, integrate by midday, and rehearse the demo with a live memory and an unexpected input. |
+| **You · Experience engineering** | Build lobby capture, the unsorted list, review controls, and the 1990s room with its shared toggle and response form. Use sample research results to get the full flow working early. |
+| **Natalya · Intelligence and data engineering** | Curate dated and regional evidence with source links, write fictional demo recollections, and build the time and place research subagents. Validate source IDs and exercise ambiguous and unmatched inputs. |
+| **Together** | Agree on the memory and research result shapes, integrate by midday, and rehearse with a live memory and an unexpected input. |
 
-The contract can be small. The experience sends the original memory and decade. The guide returns a short reflection, themes, source IDs, and an artifact type. The app resolves source IDs to curated entries and controls sharing independently of the guide. Preload one complete example as a fallback if the model is unavailable during the demo.
+The app sends the original text and any optional hints to the research subagents. Each returns a proposed value or unknown, a short explanation, and source IDs. Time can be a range and place can be a broad region. Store research suggestions alongside visitor-reviewed placement, plus the sharing choice and an optional link to the memory that prompted the entry. Preload one complete research result so the demo can continue if the model is unavailable.
 
 ## Build order
 
-1. **First hour** — Agree on the demo memory, three artifact types, and the response contract. Sketch the room before building it.
-2. **Morning** — Get the full visitor flow working with sample data. In parallel, prepare the source collection and wire up the guide.
-3. **Early afternoon** — Connect the guide to the room. Check a matching memory, an unmatched memory, an uncertain date, and both sharing choices.
-4. **Final hour** — Rehearse the three-minute demo and verify the source links and fallback. Spend any remaining time polishing the artifact reveal.
+1. **First hour** — Agree on how to represent time ranges, regions, and unknowns. Pick a demo memory and curate evidence for both time and place.
+2. **Morning** — Build the full lobby-to-room flow with sample results. In parallel, wire up the research subagents and seed shared recollections.
+3. **Early afternoon** — Connect research and review to room placement. Check a memory with no date, an unknown region, and conflicting or insufficient evidence. Verify that a response to a shared memory starts as personal and appears in the shared collection only after opt-in.
+4. **Final hour** — Rehearse the three-minute demo and check source links, shared filtering, and the fallback.
 
-Defer additional decades, live web research, generated room assets, accounts, and a persistent public archive. If time runs short, cut the door animation first and use one reusable keepsake. Keep the visible room change, the sourced context, and the visitor’s sharing choice.
+Defer 3D rooms, artifact rendering, additional browsable decades, live web research, accounts, and a persistent public archive.
 
 ## Demo and finish line
 
-Use a live entry such as “On Fridays my dad let me pick one VHS, and we’d order pizza on the way home.” Open the resulting artifact and show the original quote beside its sourced context. Then opt in to sharing and open a related recollection that gives a different perspective on Friday nights.
+In the lobby, enter “On Fridays my dad let me pick one VHS, and we’d order pizza on the way home,” without choosing a year. Show it saved immediately. Use the evidence to discuss the possible time period, and leave the region unknown unless a place clue supports a suggestion. Accept a 1990s placement, then find the memory in the 1990s room. Turn on the shared layer, open a recollection from someone else, and write a related memory in response. Show how sharing that response adds another perspective.
 
-The prototype is ready when a fresh visitor can complete that flow without coaching, an unfamiliar memory still produces a keepsake, and the shared view only includes the visitor’s text after opt-in.
+The prototype is ready when a first-time visitor can collect a memory without knowing its date or place, review sourced suggestions, find placed memories in a decade room, and choose whether to browse or contribute to the shared layer. A memory with insufficient evidence stays available in the lobby.
