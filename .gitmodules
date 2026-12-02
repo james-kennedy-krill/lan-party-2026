@@ -1,3 +1,3 @@
-[submodule "the-time-tunnel"]
-	path = the-time-tunnel
-	url = git@gitlab.icg360.net:eng/the-time-tunnel.git
+[submodule "the-time-collision"]
+	path = the-time-collision
+	url = git@gitlab.icg360.net:eng/the-time-collision.git
