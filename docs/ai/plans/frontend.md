@@ -10,6 +10,7 @@ A running list of frontend ideas for The Time Machine. These are potential hacka
 - **Reveal.** Pressing the button makes part of the wall fold and slide away in a Transformers-style mechanical reveal. A brief puff of smoke and a hydraulic sound could sell the effect.
 - **Inside.** A dark, neon-lit room with the feel of a 2026 streamer's setup. A single desk holds a Mac mini with an AI model label nearby, a small screen displaying a prompt, and a keyboard.
 - **Interaction.** Using the keyboard opens a memory prompt: “What are you into this year?” Invite the visitor to record something from today as a memory for the future.
+- **Future upgrade.** Replace the monitor and keyboard with an Apple Vision Pro–style headset resting on the desk. The visitor walks up and interacts with it to put it on. The view shifts into the headset, with the same room still visible through passthrough and a HUD asking “What are you into this year?” The visitor can record their memory from that overlay.
 
 ## Room and world ideas
 
