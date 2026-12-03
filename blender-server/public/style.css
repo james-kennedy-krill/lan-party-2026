@@ -1,0 +1,31 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #101119;
+  color: #f4f1ff;
+}
+body { margin: 0; }
+main { max-width: 72rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+h1 { margin: 0 0 1.5rem; font-size: clamp(1.75rem, 4vw, 3rem); }
+.workspace { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1rem; }
+form, #preview { border: 1px solid #34344b; border-radius: 1rem; background: #191a28; }
+form { padding: 1.25rem; }
+label { display: grid; gap: 0.35rem; margin-bottom: 1rem; }
+input, select, button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid #54536b;
+  border-radius: 0.45rem;
+  font: inherit;
+}
+button { background: #c9a4ff; color: #211332; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: wait; }
+a { color: #dfc7ff; }
+#status { color: #ddd7ee; overflow-wrap: anywhere; }
+#preview { min-height: clamp(22rem, 62vh, 40rem); position: relative; overflow: hidden; }
+#preview canvas { position: absolute; inset: 0; display: block; touch-action: none; }
+@media (max-width: 42rem) {
+  .workspace { grid-template-columns: 1fr; }
+}
