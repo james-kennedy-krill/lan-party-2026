@@ -32,7 +32,7 @@
   - `pnpm format` runs Prettier.
   - `pnpm build` type-checks with `tsc -b` and bundles to `dist/`.
   - `pnpm preview` serves the production build locally.
-- `typescript-eslint` can't load TypeScript 7. `.pnpmfile.cjs` gives its packages a private TypeScript 6 copy. Keep that file until typescript-eslint#10940 ships.
+- `typescript-eslint` can't load TypeScript 7. `.pnpmfile.cjs` gives its packages a private TypeScript 6 copy. Keep that file until typescript-eslint#10940 ships. Renovate writes lockfiles without running it, so a Renovate MR that changes `pnpm-lock.yaml` fails CI's frozen install with `ERR_PNPM_LOCKFILE_CONFIG_MISMATCH`. Fix it by running `pnpm install --lockfile-only` on the Renovate branch and pushing the lockfile. CI installs the pnpm version named in `package.json`'s `packageManager`.
 
 ## Hosting and CI
 
