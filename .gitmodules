@@ -2,3 +2,7 @@
 	path = the-time-collision
 	url = git@gitlab.icg360.net:eng/the-time-collision.git
 	branch = main
+[submodule "the-time-collision-python-server"]
+	path = the-time-collision-python-server
+	url = git@gitlab.icg360.net:eng/the-time-collision-python-server.git
+	branch = main
